@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fieldnotes · ConsentLens demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e3eddf;color:#15382c;font:17px/1.6 system-ui}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:18px 5vw;border-bottom:1px solid #a1b8a6;justify-content:space-between}
+strong{font:bold 30px Georgia;letter-spacing:-1px}
+small{font:bold 13px monospace;letter-spacing:1px}
+main{width:min(90%,640px);margin:9vh 0 0 12vw}
+article{background:#fffef6;border:1px solid #a1b8a6;padding:clamp(20px,4vw,44px);border-radius:24px;margin:20px 0}
+button{color:inherit;font:600 15px system-ui;background:transparent;border:1px solid #678574;border-radius:30px;padding:10px 17px;cursor:pointer}
+button[aria-pressed=true]{background:#15382c;color:white}
+h1{font:normal clamp(32px,4vw,50px) Georgia;letter-spacing:-1.8px;margin:12px 0}
+p{margin:12px 0 0}
+@media(max-width:800px){main{margin:5vh auto}}
+</style>
+<header><strong>✳ Fieldnotes</strong><small>CONSENTLENS / LOCAL DEMO</small></header>
+<main>
+<nav><button aria-pressed="true">Advertising</button><button aria-pressed="false">Measurement</button><button aria-pressed="false">Essentials</button><button aria-pressed="false">No notice</button></nav>
+<article>
+<small>FIELDNOTES / 01</small>
+<h1>Your privacy choices</h1>
+<p>We collect your email address and browsing history. We use tracking cookies for personalized ads. We share your browsing history with advertising partners.</p>
+<p hidden>We use analytics to measure site traffic and understand which articles readers enjoy.</p>
+<p hidden>We use essential cookies to keep you signed in. We never sell your personal data.</p>
+<p hidden>Discover quiet trails and weekend walks in the hills.</p>
+</article>
+<small>Choose a sample, then open ConsentLens and click “Scan this page”.</small>
+</main>
+<script>
+const buttons = document.querySelectorAll("button");
+buttons.forEach((button,i) => button.onclick = () => {
+  buttons.forEach((b,j) => b.setAttribute("aria-pressed", i === j));
+  document.querySelectorAll("p").forEach((p,j) => p.hidden = i !== j);
+  document.querySelector("article small").textContent = "FIELDNOTES / 0" + (i+1);
+  document.querySelector("h1").textContent = i === 3 ? "Explore the outdoors" : "Your privacy choices";
+});
+</script></html>

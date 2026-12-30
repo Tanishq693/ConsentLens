@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ConsentLens</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+<header><img src="../icons/48.png" width="29" alt=""><strong>CONSENT<span>LENS</span></strong><small>LOCAL</small></header>
+<main>
+  <div id="domain">Current tab</div>
+  <section id="intro">
+    <svg viewBox="0 0 220 130" width="220" aria-hidden="true" fill="none" stroke="#121212" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#ffe500" d="M33 74 4 43l47 4-8-35 40 24 64-15-4 21 63-12-26 37 34 30-67-6-75 30 1-19-60 8Z"/>
+      <g transform="rotate(-9 103 65)">
+        <path fill="#141414" d="M69 16h64l19 21v87H69Z"/>
+        <path fill="white" d="M63 10h64l19 21v87H63Z"/>
+        <path d="M125 11v22h20M77 34h31M77 50h51M77 65h42M77 80h38M77 95h24"/>
+      </g>
+      <path stroke-width="17" d="m157 87 29 29"/><path stroke="#2563eb" stroke-width="9" d="m157 87 29 29"/>
+      <circle fill="#00e599" cx="137" cy="66" r="32"/><path stroke-width="6" d="m122 66 10 10 20-22"/>
+    </svg>
+    <h1>Before you agree</h1>
+    <p>Scan a cookie notice or privacy policy to see how the site might use your data.</p>
+  </section>
+  <section id="report" hidden aria-live="polite">
+    <div id="rating"><h1 id="risk"></h1><p id="summary"></p></div>
+    <div id="findings"></div>
+  </section>
+  <p id="error" role="alert" hidden></p>
+  <button id="scan">Scan this page <span>→</span></button>
+  <footer>Local keyword scan · Visible page text only</footer>
+</main>
+</body></html>
